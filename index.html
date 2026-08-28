@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <title>乔堉琳 · 个人简历</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    :root{--color-primary:#1a6a8a;--color-primary-light:#3a8aaa;--color-accent:#d4a050;--color-accent-light:#e4b870;--color-bg-start:#dcecf2;--color-bg-end:#c4dce6;--color-surface:rgba(250,248,240,0.88);--color-surface-solid:#faf8f0;--color-text:#1a2e3a;--color-text-secondary:#3a5a6a;--color-muted:#5a7a8a;--color-border:rgba(26,106,138,0.10);--color-border-accent:rgba(212,160,80,0.30);--shadow-card:0 8px 24px rgba(26,106,138,0.06),0 2px 6px rgba(26,106,138,0.03);--shadow-hover:0 16px 40px rgba(26,106,138,0.10);--radius:16px;--transition:0.2s ease;--font-stack:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;--max-width:1024px}
+    @media(prefers-color-scheme:dark){:root{--color-primary:#5a9aba;--color-primary-light:#7abada;--color-accent:#d4a050;--color-bg-start:#1e2e34;--color-bg-end:#14222a;--color-surface:rgba(40,50,45,0.88);--color-surface-solid:#2a3228;--color-text:#eaeef0;--color-text-secondary:#c8d4da;--color-muted:#94aab2;--color-border:rgba(90,154,186,0.15);--color-border-accent:rgba(212,160,80,0.30);--shadow-card:0 8px 24px rgba(0,0,0,0.4);--shadow-hover:0 16px 40px rgba(0,0,0,0.5)}}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{
+      background:var(--color-bg-start);
+      min-height:100vh;color:var(--color-text);font-family:var(--font-stack);line-height:1.5;padding:0 16px 40px;transition:background .3s,color .2s;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+      background-image: 
+        radial-gradient(ellipse at 20% 40%, rgba(100,190,210,0.05) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 60%, rgba(80,200,220,0.04) 0%, transparent 40%),
+        radial-gradient(ellipse at 50% 80%, rgba(60,170,190,0.03) 0%, transparent 50%);
+      background-attachment:fixed;
+      position:relative;
+    }
+    #drug-canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:0.5}
+    .container{max-width:var(--max-width);margin:0 auto;width:100%;position:relative;z-index:1}
+    a,button{transition:var(--transition)}
+    .navbar{position:sticky;top:0;z-index:100;background:var(--color-surface);backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.1);border-bottom:2px solid var(--color-border-accent);padding:10px 0;margin:0 -16px 16px;padding-left:16px;padding-right:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;box-shadow:0 4px 20px rgba(26,106,138,0.04);min-height:52px;border-radius:0 0 20px 20px}
+    .nav-brand{font-weight:600;font-size:1.1rem;color:var(--color-primary);letter-spacing:.3px}
+    .nav-links{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:.8rem}
+    .nav-links a{color:var(--color-text-secondary);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:2px;touch-action:manipulation}
+    .nav-links a:hover,.nav-links a:active{color:var(--color-primary);border-bottom-color:var(--color-accent)}
+    .nav-actions{display:flex;gap:6px;align-items:center}
+    .nav-actions button{background:var(--color-surface-solid);border:2px solid var(--color-border-accent);border-radius:30px;padding:4px 10px;font-size:.75rem;cursor:pointer;color:var(--color-text-secondary);touch-action:manipulation;min-height:32px;min-width:44px;backdrop-filter:blur(4px)}
+    .nav-actions button:active{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+    .hero{display:flex;flex-wrap:wrap;gap:20px;background:var(--color-surface);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--radius);padding:24px 20px;margin-bottom:24px;box-shadow:var(--shadow-card);border:2px solid var(--color-border-accent);align-items:center}
+    .hero-content{flex:2;min-width:160px}
+    .hero-name{font-size:1.8rem;font-weight:600;letter-spacing:-.02em;color:var(--color-primary);margin-bottom:2px;word-break:break-word}
+    .hero-title{font-size:1rem;color:var(--color-text-secondary);margin-bottom:8px}
+    .hero-slogan{font-size:1.1rem;font-weight:400;color:var(--color-accent);letter-spacing:.3px;margin-bottom:12px;min-height:2.2rem;display:flex;align-items:center;gap:2px}
+    .hero-slogan .cursor{display:inline-block;width:2px;height:1.2em;background:var(--color-accent);margin-left:2px;animation:blink 0.9s step-end infinite;vertical-align:text-bottom}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+    .hero-desc{color:var(--color-text-secondary);max-width:500px;margin-bottom:12px;font-size:.95rem}
+    .hero-badge-group{display:flex;flex-wrap:wrap;gap:6px 8px;margin-bottom:14px}
+    .badge{background:var(--color-surface-solid);padding:4px 12px;border-radius:40px;font-size:.75rem;border:2px solid var(--color-border-accent);color:var(--color-text-secondary);touch-action:manipulation;backdrop-filter:blur(4px)}
+    .badge-primary{background:var(--color-primary);color:#fff;border-color:var(--color-primary)}
+    .hero-contact{display:flex;flex-wrap:wrap;gap:8px}
+    .btn{display:inline-flex;align-items:center;gap:4px;background:var(--color-surface-solid);border:2px solid var(--color-border-accent);padding:8px 16px;border-radius:40px;font-size:.85rem;color:var(--color-text);text-decoration:none;cursor:pointer;touch-action:manipulation;min-height:44px;min-width:44px;justify-content:center;backdrop-filter:blur(4px)}
+    .btn-primary{background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+    .btn-primary:active{background:var(--color-primary-light);border-color:var(--color-primary-light)}
+    .btn-outline:active{border-color:var(--color-accent);color:var(--color-accent)}
+    .highlights{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:28px}
+    .highlight-card{background:var(--color-surface);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--radius);padding:16px 12px;border:2px solid var(--color-border-accent);box-shadow:var(--shadow-card);transition:transform .2s ease,box-shadow .25s ease;text-align:center;will-change:transform;touch-action:manipulation}
+    .highlight-card:active{transform:scale(.96)}
+    .highlight-number{font-size:1.6rem;font-weight:600;color:var(--color-primary);line-height:1.2}
+    .highlight-label{font-size:.8rem;color:var(--color-muted)}
+    section{margin-bottom:28px}
+    .section-title{font-size:1.2rem;font-weight:600;margin-bottom:14px;display:flex;align-items:center;gap:10px;color:var(--color-primary)}
+    .section-title::after{content:'';flex:1;height:2px;background:var(--color-border-accent)}
+    .card{background:var(--color-surface);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--radius);padding:18px 16px;border:2px solid var(--color-border-accent);box-shadow:var(--shadow-card);transition:box-shadow .25s ease,transform .2s ease;will-change:transform}
+    .card:active{transform:scale(.99)}
+    .tabs-container{margin-top:6px}
+    .tab-nav{display:flex;gap:2px;border-bottom:2px solid var(--color-border-accent);margin-bottom:16px;flex-wrap:wrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .tab-btn{padding:10px 14px;background:transparent;border:none;border-bottom:3px solid transparent;font-size:.9rem;font-weight:500;color:var(--color-muted);cursor:pointer;transition:color .2s,border-color .2s,background .15s;border-radius:8px 8px 0 0;touch-action:manipulation;white-space:nowrap;min-height:44px}
+    .tab-btn:active{background:rgba(26,106,138,0.05)}
+    .tab-btn[aria-selected="true"]{color:var(--color-primary);border-bottom-color:var(--color-accent);background:rgba(26,106,138,0.03)}
+    .tab-panel{display:none;animation:fadeSlideIn .3s ease}
+    .tab-panel[aria-hidden="false"]{display:block}
+    @keyframes fadeSlideIn{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:translateY(0)}}
+    .timeline-item{border-left:3px solid var(--color-border-accent);padding-left:14px;margin-bottom:20px;position:relative;padding:6px 6px 6px 14px;border-radius:0 8px 8px 0}
+    .timeline-item:active{background:rgba(26,106,138,0.03)}
+    .timeline-item::before{content:'';position:absolute;left:-7px;top:12px;width:12px;height:12px;background:var(--color-accent);border-radius:50%;border:2px solid var(--color-surface-solid);transition:transform .2s,background .2s}
+    .timeline-title{font-weight:600;font-size:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+    .timeline-sub{color:var(--color-muted);font-size:.8rem}
+    .timeline-desc{margin-top:4px;color:var(--color-text-secondary);font-size:.9rem}
+    .timeline-desc ul{list-style:none;padding-left:4px}
+    .timeline-desc li{padding-left:16px;position:relative;margin-bottom:3px;transition:transform .15s}
+    .timeline-desc li::before{content:'›';position:absolute;left:0;color:var(--color-accent);font-weight:600}
+    .skill-deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+    .skill-card{background:var(--color-surface);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--radius);padding:20px 16px;border:2px solid var(--color-border-accent);box-shadow:var(--shadow-card);text-align:center;cursor:pointer;transition:transform .25s ease,box-shadow .3s ease,background .2s;touch-action:manipulation;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;position:relative;overflow:hidden}
+    .skill-card:active{transform:scale(.94)}
+    .skill-card .card-icon{font-size:2rem;opacity:.8}
+    .skill-card .card-title{font-weight:600;font-size:.95rem;color:var(--color-primary)}
+    .skill-card .card-detail{font-size:.75rem;color:var(--color-muted);max-height:0;opacity:0;overflow:hidden;transition:max-height .35s ease,opacity .3s ease,margin .3s;width:100%}
+    .skill-card.revealed .card-detail{max-height:200px;opacity:1;margin-top:6px}
+    .skill-card .card-tag{display:inline-block;background:var(--color-primary);color:#fff;border-radius:30px;padding:0 10px;font-size:.6rem;line-height:1.8;margin-top:4px}
+    .skill-card .hint{font-size:.6rem;color:var(--color-muted);opacity:.6;margin-top:4px}
+    .skill-card.revealed .hint{display:none}
+    .photo-scroll{display:flex;gap:12px;overflow-x:auto;padding:8px 4px 16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+    .photo-scroll::-webkit-scrollbar{height:4px}
+    .photo-scroll::-webkit-scrollbar-track{background:var(--color-border);border-radius:10px}
+    .photo-scroll::-webkit-scrollbar-thumb{background:var(--color-accent);border-radius:10px}
+    .photo-scroll .photo-item{flex:0 0 180px;scroll-snap-align:start;border-radius:12px;overflow:hidden;border:2px solid var(--color-border-accent);transition:transform .2s,box-shadow .2s;background:var(--color-surface-solid)}
+    .photo-scroll .photo-item:active{transform:scale(.96)}
+    .photo-scroll .photo-item img{width:100%;height:140px;object-fit:cover;display:block;background:var(--color-surface-solid)}
+    .photo-scroll .photo-item .photo-label{padding:6px 10px;font-size:.7rem;color:var(--color-muted);background:var(--color-surface);text-align:center;border-top:2px solid var(--color-border-accent)}
+    .cert-section{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start;margin-top:6px}
+    .cert-section .cert-img{max-width:180px;width:100%;height:auto;border-radius:12px;border:2px solid var(--color-border-accent);background:var(--color-surface-solid);transition:transform .2s,box-shadow .2s}
+    .cert-section .cert-img:active{transform:scale(.98)}
+    .cert-section .cert-desc{flex:1;min-width:160px}
+    .purifying-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:4px}
+    .purify-item{background:var(--color-surface);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:var(--radius);padding:14px 16px;border:2px dashed var(--color-border-accent);box-shadow:var(--shadow-card);display:flex;align-items:center;gap:10px;transition:transform .2s,box-shadow .2s}
+    .purify-item:active{transform:scale(.97)}
+    .purify-item .p-icon{font-size:1.2rem;opacity:.6}
+    .purify-item .p-text{font-size:.9rem;color:var(--color-text-secondary);font-style:italic}
+    .purify-item .p-text .highlight{color:var(--color-accent);font-weight:500;font-style:normal}
+    .footer{margin-top:32px;padding:16px 0 8px;border-top:2px solid var(--color-border-accent);display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--color-muted);font-size:.8rem;gap:8px;font-family:var(--font-stack)}
+    .footer .footer-left{display:flex;align-items:center;gap:8px}
+    .footer .footer-left .notebook-icon{font-size:1.1rem;opacity:.7}
+    .footer .footer-right{font-style:italic;letter-spacing:.3px}
+    .back-top{position:fixed;bottom:20px;right:20px;background:var(--color-surface);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:2px solid var(--color-border-accent);border-radius:50%;width:48px;height:48px;font-size:1.2rem;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:var(--shadow-card);opacity:.85;transition:opacity .2s,background .2s,transform .2s;color:var(--color-text);touch-action:manipulation;z-index:50}
+    .back-top:active{opacity:1;background:var(--color-accent);color:#fff;transform:scale(.92)}
+    @media(max-width:640px){.hero{padding:20px 16px}.hero-name{font-size:1.6rem}.hero-slogan{font-size:.95rem}.highlights{grid-template-columns:repeat(2,1fr)}.photo-scroll .photo-item{flex:0 0 150px}.photo-scroll .photo-item img{height:110px}.skill-deck{grid-template-columns:repeat(2,1fr)}.cert-section .cert-img{max-width:140px}.purifying-grid{grid-template-columns:1fr}.footer{flex-direction:column;align-items:center;text-align:center}}
+    @media(max-width:400px){.hero-name{font-size:1.4rem}.hero-slogan{font-size:.85rem}.highlights{grid-template-columns:1fr 1fr;gap:8px}.highlight-card{padding:12px 8px}.highlight-number{font-size:1.3rem}.btn{font-size:.75rem;padding:6px 12px}.tab-btn{padding:8px 10px;font-size:.8rem}.skill-deck{grid-template-columns:1fr 1fr}.photo-scroll .photo-item{flex:0 0 130px}}
+    @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    @media print{body{background:#fff!important;color:#000!important;padding:10px}#drug-canvas{display:none!important}.navbar{position:static;background:#fff;border-bottom:1px solid #ccc;box-shadow:none}.card,.hero,.highlight-card{background:#fff!important;border:1px solid #ddd!important;box-shadow:none!important}.nav-actions{display:none!important}.btn{border:1px solid #888;background:#fff;color:#000}.btn-primary{background:#1a6a8a;color:#fff}.tab-btn{border-bottom:2px solid transparent}.tab-btn[aria-selected="true"]{border-bottom-color:#1a6a8a}.badge-primary{background:#1a6a8a;color:#fff;border:none}.footer{border-top:1px solid #ccc}.highlight-card:active{transform:none}.card:active{transform:none}.photo-scroll .photo-item{border:1px solid #ccc}.cert-section .cert-img{border:1px solid #ccc}.back-top{display:none!important}.skill-card .card-detail{max-height:200px!important;opacity:1!important}.skill-card .hint{display:none!important}.purify-item{border:1px solid #ddd!important}}
+  </style>
+</head>
+<body>
+<canvas id="drug-canvas"></canvas>
+<div class="container" id="app"></div>
+
+<script>
+  // ===== 药物粒子飘落动画（减弱动态） =====
+  (function(){
+    const canvas = document.getElementById('drug-canvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    const particles = [];
+    const COUNT = 20;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    function drawDrug(ctx, x, y, size, angle, type, color, phase) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      const s = size * (0.7 + 0.3 * Math.sin(phase));
+      
+      if (type === 'capsule') {
+        const w = s * 0.8, h = s * 1.2;
+        ctx.beginPath();
+        ctx.roundRect(-w/2, -h/2, w, h, h/2);
+        ctx.fillStyle = color;
+        ctx.shadowColor = 'rgba(26,106,138,0.04)';
+        ctx.shadowBlur = 6;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.roundRect(-w/4, -h/2, w/2, h, 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.15)';
+        ctx.fill();
+      } else if (type === 'tablet') {
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.7, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.shadowColor = 'rgba(26,106,138,0.04)';
+        ctx.shadowBlur = 6;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(-s * 0.4, 0);
+        ctx.lineTo(s * 0.4, 0);
+        ctx.moveTo(0, -s * 0.4);
+        ctx.lineTo(0, s * 0.4);
+        ctx.stroke();
+      } else {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = i / 6 * Math.PI * 2 - Math.PI / 2;
+          const r = s * 0.7;
+          if (i === 0) ctx.moveTo(r * Math.cos(a), r * Math.sin(a));
+          else ctx.lineTo(r * Math.cos(a), r * Math.sin(a));
+        }
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.shadowColor = 'rgba(26,106,138,0.04)';
+        ctx.shadowBlur = 6;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.beginPath();
+        ctx.arc(0, 0, s * 0.2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255,255,255,0.2)';
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+        if (r > w/2) r = w/2;
+        if (r > h/2) r = h/2;
+        this.moveTo(x + r, y);
+        this.lineTo(x + w - r, y);
+        this.quadraticCurveTo(x + w, y, x + w, y + r);
+        this.lineTo(x + w, y + h - r);
+        this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        this.lineTo(x + r, y + h);
+        this.quadraticCurveTo(x, y + h, x, y + h - r);
+        this.lineTo(x, y + r);
+        this.quadraticCurveTo(x, y, x + r, y);
+        return this;
+      };
+    }
+
+    function randomColor() {
+      const palette = [
+        '#5a9aba', '#4a8aaa', '#6aaaca', '#3a8aaa', '#7abada',
+        '#4a9aba', '#5a9aaa', '#6ab0ca', '#3a7a9a'
+      ];
+      return palette[Math.floor(Math.random() * palette.length)];
+    }
+
+    class DrugParticle {
+      constructor() {
+        this.reset(true);
+        this.type = ['capsule', 'tablet', 'molecule'][Math.floor(Math.random() * 3)];
+      }
+      reset(init) {
+        this.x = Math.random() * W;
+        this.y = init ? Math.random() * H : -20 - Math.random() * 40;
+        this.size = 8 + Math.random() * 16;
+        this.speed = 0.2 + Math.random() * 0.4;
+        this.angle = Math.random() * Math.PI * 2;
+        this.rotSpeed = (Math.random() - 0.5) * 0.008;
+        this.color = randomColor();
+        this.phase = Math.random() * Math.PI * 2;
+        this.wobbleSpeed = 0.01 + Math.random() * 0.015;
+        this.wobbleAmp = 0.2 + Math.random() * 0.4;
+        this.alpha = 0.4 + Math.random() * 0.3;
+        this.type = ['capsule', 'tablet', 'molecule'][Math.floor(Math.random() * 3)];
+        this.drift = (Math.random() - 0.5) * 0.1;
+      }
+      update() {
+        this.y += this.speed * 0.35;
+        this.x += Math.sin(this.phase) * this.wobbleAmp * 0.2 + this.drift * 0.15;
+        this.phase += this.wobbleSpeed;
+        this.angle += this.rotSpeed;
+        if (this.y > H + 40) {
+          this.reset(false);
+          this.y = -20 - Math.random() * 30;
+          this.x = Math.random() * W;
+          this.type = ['capsule', 'tablet', 'molecule'][Math.floor(Math.random() * 3)];
+        }
+        if (this.x < -40) this.x = W + 20;
+        if (this.x > W + 40) this.x = -20;
+      }
+      draw(ctx) {
+        ctx.globalAlpha = this.alpha * 0.5;
+        drawDrug(ctx, this.x, this.y, this.size, this.angle, this.type, this.color, this.phase);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    for (let i = 0; i < COUNT; i++) {
+      particles.push(new DrugParticle());
+    }
+
+    let animationId = null;
+    let isAnimating = true;
+
+    function animate() {
+      ctx.clearRect(0, 0, W, H);
+      particles.forEach(p => { p.update(); p.draw(ctx); });
+      animationId = requestAnimationFrame(animate);
+    }
+
+    let frameCount = 0;
+    let lastTime = performance.now();
+    function checkPerformance() {
+      if (!isAnimating) return;
+      frameCount++;
+      const now = performance.now();
+      if (now - lastTime > 2000) {
+        if (frameCount < 20 && particles.length > 10) {
+          while (particles.length > 10) particles.pop();
+          particles.forEach(p => p.speed *= 0.7);
+        }
+        frameCount = 0;
+        lastTime = now;
+      }
+      requestAnimationFrame(checkPerformance);
+    }
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!prefersReduced.matches) {
+      animate();
+      setTimeout(() => { checkPerformance(); }, 3000);
+    } else {
+      function drawStatic() {
+        ctx.clearRect(0,0,W,H);
+        particles.forEach(p => { drawDrug(ctx, p.x, p.y, p.size, p.angle, p.type, p.color, p.phase); });
+      }
+      drawStatic();
+      isAnimating = false;
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && isAnimating) {
+        cancelAnimationFrame(animationId);
+        isAnimating = false;
+      } else if (!document.hidden && !isAnimating && !prefersReduced.matches) {
+        isAnimating = true;
+        animate();
+      }
+    });
+  })();
+</script>
+
+<script defer>
+  (function(){
+    "use strict";
+
+    function typeSlogan(element, text, speed = 55) {
+      let index = 0;
+      element.textContent = '';
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      element.appendChild(cursor);
+
+      function typeChar() {
+        if (index < text.length) {
+          const char = text.charAt(index);
+          const textNode = document.createTextNode(char);
+          element.insertBefore(textNode, cursor);
+          index++;
+          setTimeout(typeChar, speed);
+        }
+      }
+      setTimeout(typeChar, 400);
+    }
+
+    const resume = {
+      name:"乔堉琳",
+      title:"沈阳药科大学 · 药学专业 本科一年级",
+      email:"1837546518@qq.com",
+      phone:"13393485396",
+      summary:"大一药学新生，持有人工智能训练师（初级）证书。兼具审美与逻辑，擅长PPT策划、内容写作与AI工具应用。高中连续三年担任学习委员，获校运会跳高金牌、4×100米银牌，迎“五四”歌咏比赛一等奖，具备责任意识与团队协作能力。",
+      slogan:"药学本科 ｜ 在分子里找答案的人",
+      highlights:[
+        {number:"3年",label:"高中学习委员"},
+        {number:"🥇+🥈",label:"跳高金牌 · 接力银牌"},
+        {number:"🎤",label:"歌咏比赛一等奖"},
+        {number:"AI训练师",label:"人工智能训练师（初级）"},
+        {number:"2026",label:"AI小游戏开发"}
+      ],
+      skills:[
+        {icon:"🤖",name:"AI与数字化",tags:["人工智能训练师（初级）","AI辅助PPT/内容","轻量级游戏开发"]},
+        {icon:"🎨",name:"办公与设计",tags:["PPT策划与制作","逻辑架构+视觉呈现","Canva/剪映"]},
+        {icon:"✍️",name:"写作与内容",tags:["新闻写作","工作总结","活动记录","会议纪要"]},
+        {icon:"🌐",name:"语言",tags:["中文（母语）","英文（CET-4备考）"]}
+      ],
+      hobbies:[
+        {icon:"📷",name:"摄影"},
+        {icon:"💃",name:"爵士舞"},
+        {icon:"🎨",name:"绘画"},
+        {icon:"📚",name:"阅读（小说/人文社科）"},
+        {icon:"🧠",name:"AI工具探索"}
+      ],
+      purifying:[
+        {icon:"🔬",text:"文献精读能力 <span class='highlight'>纯化中</span> —— 正在和PubMed培养默契"},
+        {icon:"🧪",text:"实验操作熟练度 <span class='highlight'>纯化中</span> —— 滴定管还没完全驯服"},
+        {icon:"📊",text:"科研绘图审美 <span class='highlight'>纯化中</span> —— 配色从“撞色”走向“高级”"},
+        {icon:"⏳",text:"英文论文写作 <span class='highlight'>纯化中</span> —— 正在把Chinglish翻译成English"}
+      ],
+      experiences:{
+        "高中":[
+          {title:"学习委员",org:"山西省永济中学",period:"2022 – 2025",details:["连续三年协调师生沟通，组织自习与学习小组活动，提升统筹与责任意识。","负责班级日常事务管理与活动记录，多次获得优秀学生干部称号。"]},
+          {title:"校运动会 · 跳高金牌 & 4×100m银牌",org:"山西省永济中学",period:"2024",details:["获得女子跳高金牌（校纪录保持者），女子4×100米接力银牌。","长期保持运动习惯，具备韧性与团队协作精神。"]},
+          {title:"迎“五四”歌咏比赛 · 一等奖",org:"山西省永济中学",period:"2024",details:["高二年级迎“五四”歌咏比赛获得一等奖，展现集体凝聚力与艺术表现力。","担任班级领唱/组织排练，锻炼了舞台表现与团队协调能力。"]}
+        ],
+        "大学":[
+          {title:"（待更新）",org:"沈阳药科大学",period:"2026 – 至今",details:["即将参与社团与学术活动，持续丰富经历。"]}
+        ]
+      },
+      projects:[
+        {name:"AI辅助小游戏开发",tech:"ChatGPT / Claude / HTML5 / 逻辑设计",desc:"独立使用AI工具完成交互式小游戏设计与代码调试，融入药学知识科普元素，验证AI在轻量应用开发中的效率。",year:"2026"},
+        {name:"PPT策划与制作",tech:"PowerPoint / 逻辑架构 / 视觉设计",desc:"为班级展示及社团活动制作多套结构化PPT，将复杂信息转化为清晰视觉逻辑，获指导老师及同学认可。",year:"2025–2026"}
+      ],
+      education:{
+        university:"沈阳药科大学 · 药学专业（本科）",
+        period:"2026年9月入学",
+        courses:"无机化学、有机化学、分析化学、高等数学、大学英语、药学导论（在读）",
+        highschool:"山西省永济中学（2022–2026）"
+      },
+      photos:["摄影1.jpg","摄影2.jpg","摄影4.jpg","摄影5.jpg","摄影6.jpg","摄影7.jpg"]
+    };
+
+    function ce(tag,c="",attrs={},children=[]){
+      const el=document.createElement(tag);
+      if(c) el.className=c;
+      Object.keys(attrs).forEach(k=>el.setAttribute(k,attrs[k]));
+      children.forEach(c=>{if(typeof c==="string") el.appendChild(document.createTextNode(c));else if(c) el.appendChild(c);});
+      return el;
+    }
+
+    function renderHighlights(data){
+      const w=ce("div","highlights");
+      data.forEach(h=>{const card=ce("div","highlight-card");card.appendChild(ce("div","highlight-number",{},[h.number]));card.appendChild(ce("div","highlight-label",{},[h.label]));w.appendChild(card);});
+      return w;
+    }
+
+    function renderSkillDeck(skills,hobbies){
+      const w=ce("div","skill-deck");
+      const allItems = skills.map(s=>({...s,type:"skill"}));
+      hobbies.forEach(h=>{allItems.push({icon:h.icon,name:h.name,tags:[],type:"hobby"});});
+      allItems.forEach((item,idx)=>{
+        const card=ce("div","skill-card",{role:"button","tabindex":"0","data-index":idx});
+        const icon=ce("div","card-icon",{},[item.icon]);
+        const title=ce("div","card-title",{},[item.name]);
+        card.appendChild(icon);card.appendChild(title);
+        if(item.tags && item.tags.length>0){
+          const detail=ce("div","card-detail");
+          const tagWrap=ce("div","",{style:"display:flex;flex-wrap:wrap;gap:4px;justify-content:center;"});
+          item.tags.forEach(t=>{tagWrap.appendChild(ce("span","card-tag",{},[t]));});
+          detail.appendChild(tagWrap);
+          card.appendChild(detail);
+        } else {
+          const detail=ce("div","card-detail",{},["✨ 点击展开"]);
+          card.appendChild(detail);
+        }
+        const hint=ce("div","hint",{},["👆 点击揭晓"]);
+        card.appendChild(hint);
+        card.addEventListener("click",(e)=>{
+          e.stopPropagation();
+          card.classList.toggle("revealed");
+        });
+        card.addEventListener("keydown",(e)=>{
+          if(e.key==="Enter"||e.key===" "){e.preventDefault();card.classList.toggle("revealed");}
+        });
+        w.appendChild(card);
+      });
+      return w;
+    }
+
+    function renderPurifying(items){
+      const w=ce("div","purifying-grid");
+      items.forEach(item=>{
+        const div=ce("div","purify-item");
+        const icon=ce("span","p-icon",{},[item.icon]);
+        const text=ce("span","p-text");
+        text.innerHTML = item.text;
+        div.appendChild(icon);div.appendChild(text);
+        w.appendChild(div);
+      });
+      return w;
+    }
+
+    function renderTimeline(items){
+      const w=ce("div","");
+      items.forEach(it=>{
+        const div=ce("div","timeline-item");
+        const tw=ce("div","timeline-title");
+        tw.appendChild(ce("span","",{},[it.title+(it.org?" · "+it.org:"")]));
+        tw.appendChild(ce("span","timeline-sub",{},[it.period||""]));
+        div.appendChild(tw);
+        const desc=ce("div","timeline-desc");
+        const ul=ce("ul");
+        it.details.forEach(d=>{ul.appendChild(ce("li","",{},[d]));});
+        desc.appendChild(ul);div.appendChild(desc);w.appendChild(div);
+      });
+      return w;
+    }
+
+    function renderTabs(tabData,tabLabels){
+      const container=ce("div","tabs-container");
+      const nav=ce("div","tab-nav",{role:"tablist"});
+      const panels=[];
+      tabLabels.forEach((label,idx)=>{
+        const btn=ce("button","tab-btn",{role:"tab","aria-selected":idx===0?"true":"false","aria-controls":"panel-"+idx,id:"tab-"+idx},[label]);
+        nav.appendChild(btn);
+        const panel=ce("div","tab-panel",{role:"tabpanel","aria-hidden":idx===0?"false":"true","aria-labelledby":"tab-"+idx,id:"panel-"+idx});
+        const content=tabData[label];
+        if(Array.isArray(content)) panel.appendChild(renderTimeline(content));
+        else if(typeof content==="string") panel.appendChild(ce("p","",{},[content]));
+        container.appendChild(panel);
+        panels.push({btn,panel});
+      });
+      container.prepend(nav);
+      const activate=(idx)=>{panels.forEach((p,i)=>{const sel=i===idx;p.btn.setAttribute("aria-selected",sel?"true":"false");p.panel.setAttribute("aria-hidden",sel?"false":"true");});};
+      nav.addEventListener("click",(e)=>{const btn=e.target.closest(".tab-btn");if(!btn)return;const idx=Array.from(nav.children).indexOf(btn);if(idx>=0)activate(idx);});
+      nav.addEventListener("keydown",(e)=>{const btns=Array.from(nav.children);const cur=btns.findIndex(b=>b.getAttribute("aria-selected")==="true");let next=cur;if(e.key==="ArrowRight"||e.key==="ArrowDown"){e.preventDefault();next=(cur+1)%btns.length;}else if(e.key==="ArrowLeft"||e.key==="ArrowUp"){e.preventDefault();next=(cur-1+btns.length)%btns.length;}else return;btns[next].focus();activate(next);});
+      return container;
+    }
+
+    function renderProjects(projects){
+      const w=ce("div","");
+      projects.forEach((p,i)=>{const card=ce("div","card",{style:"margin-bottom:16px;"});const title=ce("div","timeline-title",{},[ce("span","",{},[p.name+" · "+p.year]),ce("span","timeline-sub",{},[p.tech])]);const desc=ce("div","timeline-desc",{},[p.desc]);card.appendChild(title);card.appendChild(desc);w.appendChild(card);});
+      return w;
+    }
+
+    function renderEducation(edu){
+      const w=ce("div","card");
+      w.appendChild(ce("p","",{style:"font-weight:600;"},[edu.university]));
+      w.appendChild(ce("p","",{style:"color:var(--color-text-secondary);"},[edu.period]));
+      w.appendChild(ce("p","",{style:"margin-top:6px;"},["主修课程: "+edu.courses]));
+      w.appendChild(ce("p","",{style:"margin-top:4px;color:var(--color-muted);"},[edu.highschool]));
+      return w;
+    }
+
+    function renderPhotoScroll(photos){
+      const wrap=ce("div","photo-scroll");
+      const labels=["人物纪实","人物纪实","环境纪实","环境纪实","环境纪实","环境纪实"];
+      photos.forEach((f,i)=>{
+        const item=ce("div","photo-item");
+        const img=ce("img","",{src:f,alt:"摄影作品 "+f,loading:"lazy",decoding:"async"});
+        const lbl=ce("div","photo-label",{},[labels[i]||"摄影"]);
+        item.appendChild(img);item.appendChild(lbl);
+        wrap.appendChild(item);
+      });
+      return wrap;
+    }
+
+    function renderApp(){
+      const app=document.getElementById("app");
+      const nav=ce("nav","navbar");
+      nav.appendChild(ce("div","nav-brand",{},["乔堉琳"]));
+      const links=ce("div","nav-links");
+      ["#hero","#highlights","#experience","#projects","#skills","#education","#purifying","#photography"].forEach(id=>{links.appendChild(ce("a","",{href:id},[id.replace("#","")]));});
+      nav.appendChild(links);
+      const actions=ce("div","nav-actions");
+      const pb=ce("button","",{},["🖨️ 打印"]);
+      pb.addEventListener("click",()=>window.print());
+      actions.appendChild(pb);
+      nav.appendChild(actions);
+
+      const hero=ce("section","hero",{id:"hero"});
+      const hc=ce("div","hero-content");
+      hc.appendChild(ce("div","hero-name",{},[resume.name]));
+      hc.appendChild(ce("div","hero-title",{},[resume.title]));
+      
+      const sloganEl = ce("div","hero-slogan");
+      hc.appendChild(sloganEl);
+      
+      hc.appendChild(ce("div","hero-desc",{},[resume.summary]));
+      const badges=ce("div","hero-badge-group");
+      ["AI训练师","PPT设计","写作","运动","歌咏"].forEach(t=>{badges.appendChild(ce("span","badge",{},[t]));});
+      hc.appendChild(badges);
+      const contact=ce("div","hero-contact");
+      const emailBtn=ce("button","btn btn-outline",{},["📧 复制邮箱"]);
+      emailBtn.addEventListener("click",()=>{navigator.clipboard?.writeText(resume.email).then(()=>alert("邮箱已复制: "+resume.email)).catch(()=>{const inp=document.createElement("input");inp.value=resume.email;document.body.appendChild(inp);inp.select();document.execCommand("copy");inp.remove();alert("邮箱已复制: "+resume.email);});});
+      contact.appendChild(emailBtn);
+      contact.appendChild(ce("a","btn btn-primary",{href:"tel:"+resume.phone},["📞 拨打电话"]));
+      hc.appendChild(contact);
+      hero.appendChild(hc);
+
+      typeSlogan(sloganEl, resume.slogan, 55);
+
+      const hlSec=ce("section","",{id:"highlights"});
+      hlSec.appendChild(ce("h2","section-title",{},["亮点成果"]));
+      hlSec.appendChild(renderHighlights(resume.highlights));
+
+      const expSec=ce("section","",{id:"experience"});
+      expSec.appendChild(ce("h2","section-title",{},["经历"]));
+      expSec.appendChild(renderTabs(resume.experiences,Object.keys(resume.experiences)));
+
+      const projSec=ce("section","",{id:"projects"});
+      projSec.appendChild(ce("h2","section-title",{},["项目"]));
+      projSec.appendChild(renderProjects(resume.projects));
+
+      const skillSec=ce("section","",{id:"skills"});
+      skillSec.appendChild(ce("h2","section-title",{},["技能 & 爱好 · 点击揭晓"]));
+      skillSec.appendChild(renderSkillDeck(resume.skills,resume.hobbies));
+
+      const eduSec=ce("section","",{id:"education"});
+      eduSec.appendChild(ce("h2","section-title",{},["教育与证书"]));
+      const certWrap=ce("div","cert-section");
+      const certImg=ce("img","cert-img",{src:"初证书.jpg",alt:"人工智能训练师（初级）证书",loading:"lazy",decoding:"async"});
+      const certDesc=ce("div","cert-desc");
+      certDesc.appendChild(renderEducation(resume.education));
+      certWrap.appendChild(certImg);certWrap.appendChild(certDesc);eduSec.appendChild(certWrap);
+
+      const purifySec=ce("section","",{id:"purifying"});
+      purifySec.appendChild(ce("h2","section-title",{},["🧬 待纯化 · 正在生长的方向"]));
+      purifySec.appendChild(renderPurifying(resume.purifying));
+
+      const photoSec=ce("section","",{id:"photography"});
+      photoSec.appendChild(ce("h2","section-title",{},["摄影作品 · 滑动浏览"]));
+      photoSec.appendChild(renderPhotoScroll(resume.photos));
+
+      // 页脚：实验记录本风格
+      const footer=ce("div","footer");
+      const left=ce("div","footer-left");
+      left.appendChild(ce("span","notebook-icon",{},["📓"]));
+      left.appendChild(ce("span","",{},["实验记录第 1 版"]));
+      const right=ce("div","footer-right");
+      right.appendChild(ce("span","",{},["更新：乔堉琳"]));
+      footer.appendChild(left);
+      footer.appendChild(right);
+
+      const back=ce("button","back-top",{"aria-label":"回到顶部"});back.textContent="↑";
+      back.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+
+      app.append(nav,hero,hlSec,expSec,projSec,skillSec,eduSec,purifySec,photoSec,footer,back);
+    }
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",renderApp);
+    else renderApp();
+  })();
+</script>
+</body>
+</html>
